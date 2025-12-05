@@ -27,41 +27,44 @@ A Spring Boot chatbot application with real-time streaming responses, powered by
 ## Setup
 
 1. **Clone the repository**
+
    ```bash
    git clone <your-repo-url>
    cd brave-chatbot
    ```
 
 2. **Configure environment variables**
-   
+
    Set your environment variables (or use a `.env` file):
+
    ```bash
    export ANTHROPIC_API_KEY='your-anthropic-api-key-here'
    export WEATHER_MCP_URL='http://localhost:8080'
    ```
 
 3. **Start the Weather MCP server**
-   
+
    Make sure your weather MCP server is running on port 8080
 
 4. **Build and run the application**
+
    ```bash
    ./mvnw clean package
    ./mvnw spring-boot:run
    ```
 
 5. **Open in browser**
-   
+
    Navigate to http://localhost:8082
 
 ## Configuration
 
 ### Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ANTHROPIC_API_KEY` | Your Anthropic API key | Required |
-| `WEATHER_MCP_URL` | Weather MCP server URL | `http://localhost:8080` |
+| Variable            | Description            | Default                 |
+| ------------------- | ---------------------- | ----------------------- |
+| `ANTHROPIC_API_KEY` | Your Anthropic API key | Required                |
+| `WEATHER_MCP_URL`   | Weather MCP server URL | `http://localhost:8080` |
 
 ### Application Properties
 
@@ -99,6 +102,7 @@ spring.ai.mcp.client.sse.connections.weather-api.url=${WEATHER_MCP_URL}
 **POST** `/api/chat/stream`
 
 Request body:
+
 ```json
 {
   "message": "What's the weather in San Francisco?"
@@ -172,9 +176,11 @@ This app uses the Model Context Protocol (MCP) to connect to tool servers:
 ### Application fails to start
 
 **Error**: `Client failed to initialize by explicit API call`
+
 - **Solution**: Make sure the Weather MCP server is running on the configured port
 
 **Error**: `401 Unauthorized`
+
 - **Solution**: Check that your `ANTHROPIC_API_KEY` is valid
 
 ### No streaming in browser
@@ -195,6 +201,8 @@ This app uses the Model Context Protocol (MCP) to connect to tool servers:
 
 MIT License - Feel free to use this project for learning and development
 </dependency>
+
 ```
 
 This provides similar functionality but uses a WebFlux-based SSE transport implementation, recommended for production deployments.
+```
